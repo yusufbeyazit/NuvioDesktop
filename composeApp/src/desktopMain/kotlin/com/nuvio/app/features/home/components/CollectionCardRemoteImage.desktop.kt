@@ -20,6 +20,7 @@ import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
 import com.nuvio.app.core.storage.DesktopStorage
 import com.nuvio.app.core.ui.NuvioAsyncImage as AsyncImage
+import com.nuvio.app.core.ui.NuvioDesktopAnimation
 import com.nuvio.app.core.ui.NuvioDesktopImageScaling
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -296,18 +297,24 @@ internal actual fun CollectionCardRemoteImage(
     modifier: Modifier,
     contentScale: ContentScale,
     animateIfPossible: Boolean,
+    desktopAnimation: NuvioDesktopAnimation,
 ) {
     val hoverInteractionSource = remember { MutableInteractionSource() }
     val isHovered by hoverInteractionSource.collectIsHoveredAsState()
 
-    val shouldAnimate = animateIfPossible && (isHovered || staticImageUrl.isNullOrBlank())
+    val canAnimate = animateIfPossible && desktopAnimation != NuvioDesktopAnimation.Off
+    val shouldAnimate = canAnimate && when (desktopAnimation) {
+        NuvioDesktopAnimation.Always -> true
+        NuvioDesktopAnimation.OnHover -> isHovered || staticImageUrl.isNullOrBlank()
+        NuvioDesktopAnimation.Off -> false
+    }
 
     var composeBitmap by remember(imageUrl) { mutableStateOf<ImageBitmap?>(null) }
 
     // Prefetch as soon as the card becomes visible (not on hover) so the codec is already
     // downloaded/decoded and cached by the time the user actually hovers - hover then reads
     // straight from gifCodecCache with zero network/decode delay.
-    if (animateIfPossible) {
+    if (canAnimate) {
         LaunchedEffect(imageUrl) {
             if (!isGifLoadResolved(imageUrl)) {
                 loadDesktopGifCodec(imageUrl)
@@ -321,7 +328,7 @@ internal actual fun CollectionCardRemoteImage(
         }
 
         LaunchedEffect(imageUrl) {
-            if (codecHolder == null && !isGifLoadResolved(imageUrl)) {
+            if (codecHolder == null) {
                 codecHolder = loadDesktopGifCodec(imageUrl)
             }
         }

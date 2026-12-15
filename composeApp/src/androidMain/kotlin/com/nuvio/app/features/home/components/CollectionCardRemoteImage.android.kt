@@ -7,6 +7,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import com.nuvio.app.core.ui.NuvioDesktopAnimation
 
 @Composable
 internal actual fun CollectionCardRemoteImage(
@@ -16,6 +17,7 @@ internal actual fun CollectionCardRemoteImage(
     modifier: Modifier,
     contentScale: ContentScale,
     animateIfPossible: Boolean,
+    desktopAnimation: NuvioDesktopAnimation,
 ) {
     val context = LocalContext.current
     val request: ImageRequest = remember(context, imageUrl) {

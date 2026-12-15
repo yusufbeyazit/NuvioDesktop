@@ -33,6 +33,7 @@ import com.nuvio.app.core.ui.nuvioCardDepth
 import com.nuvio.app.core.ui.nuvioFocusBorder
 import com.nuvio.app.core.ui.posterCardClickable
 import com.nuvio.app.core.ui.rememberPosterCardStyleUiState
+import com.nuvio.app.core.ui.toDesktopAnimation
 import com.nuvio.app.features.collection.Collection
 import com.nuvio.app.features.collection.CollectionFolder
 import com.nuvio.app.features.home.PosterShape
@@ -162,6 +163,7 @@ private fun CollectionFolderCard(
                             animateIfPossible = animateGifs &&
                                 isAnimatedCollectionFolderImage(folder, imageUrl) &&
                                 LocalScreenActive.current,
+                            desktopAnimation = posterCardStyle.animatedArtworkMode.toDesktopAnimation(),
                         )
                     }
                     !folder.coverEmoji.isNullOrBlank() -> {

@@ -3,6 +3,7 @@ package com.nuvio.app.features.home.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import com.nuvio.app.core.ui.NuvioDesktopAnimation
 
 @Composable
 internal expect fun CollectionCardRemoteImage(
@@ -12,4 +13,5 @@ internal expect fun CollectionCardRemoteImage(
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     animateIfPossible: Boolean = false,
+    desktopAnimation: NuvioDesktopAnimation = NuvioDesktopAnimation.OnHover,
 )
